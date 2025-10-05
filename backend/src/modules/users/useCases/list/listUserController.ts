@@ -2,10 +2,8 @@ import { UserRepository } from "@modules/users/infra/prisma/repositories/userRep
 import { Request, Response } from "express";
 import { ListUserUseCase } from "./listUserUseCase";
 
-
 export class ListUserController {
   async handle(req: Request, res: Response) {
-
     const {
       page = "1",
       take = "10",
@@ -24,8 +22,7 @@ export class ListUserController {
       orderField: String(orderField),
       orderDirection: orderDirection === "desc" ? "desc" : "asc",
     });
-    
+
     return res.json(result);
-    
   }
 }

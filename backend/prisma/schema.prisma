@@ -20,13 +20,15 @@ model Users {
   password      String
   phone         String    @unique
   role          Role
-  companyId     String?
   nationalId    String    @unique
   lastLoginDate DateTime?
   isDeleted     Boolean   @default(false)
   createdAt     DateTime  @default(now())
   updatedAt     DateTime? @updatedAt
   deletedAt     DateTime?
+
+  companyId String?
+  company   Companies? @relation(fields: [companyId], references: [id])
 
   createdById String?
   updatedById String?
@@ -39,4 +41,32 @@ model Users {
   createdUsers Users[] @relation("CreatedUsers")
   updatedUsers Users[] @relation("UpdatedUsers")
   deletedUsers Users[] @relation("DeletedUsers")
+
+  createdCompanies Companies[] @relation("CreatedCompanies")
+  updatedCompanies Companies[] @relation("UpdatedCompanies")
+  deletedCompanies Companies[] @relation("DeletedCompanies")
+}
+
+model Companies {
+  id            String    @id @default(uuid())
+  name          String
+  email         String    @unique
+  phone         String    @unique
+  city          String
+  address       String
+  companyNumber String?
+  isDeleted     Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime? @updatedAt
+  deletedAt     DateTime?
+
+  createdById String?
+  updatedById String?
+  deletedById String?
+
+  createdBy Users? @relation("CreatedCompanies", fields: [createdById], references: [id])
+  updatedBy Users? @relation("UpdatedCompanies", fields: [updatedById], references: [id])
+  deletedBy Users? @relation("DeletedCompanies", fields: [deletedById], references: [id])
+
+  users Users[]
 }
